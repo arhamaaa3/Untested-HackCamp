@@ -1,0 +1,235 @@
+.login-page {
+  box-sizing: border-box;
+  width: min(420px, calc(100% - 32px));
+  margin: 12vh auto;
+  padding: 32px 32px 28px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--navy);
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 8px 24px rgb(11 31 58 / 0.08);
+}
+.login-page h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 24px;
+  color: var(--navy);
+  font-size: 26px;
+}
+
+.login-page form p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 16px;
+}
+
+.login-page form label {
+  flex-basis: 100%;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.login-page form input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+  font: inherit;
+}
+.login-page form input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-soft);
+}
+
+.login-page form p button {
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--blue);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.login-page form p button:hover {
+  background: var(--blue-soft);
+}
+.login-page [role="alert"] {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--red-soft);
+  color: var(--red-dark);
+  font-size: 14px;
+}
+.login-page [role="status"] {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--blue-soft);
+  color: var(--blue-hover);
+  font-size: 14px;
+}
+.login-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.login-actions button {
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+.login-actions button[type="submit"] {
+  flex: 1;
+  border: none;
+  background: var(--blue);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.login-actions button[type="submit"]:hover {
+  background: var(--blue-hover);
+}
+.login-actions button[type="button"]:not(.forgot-link) {
+  border: 1px solid var(--blue);
+  background: var(--white);
+  color: var(--blue);
+}
+
+.login-actions button[type="button"]:not(.forgot-link):hover {
+  background: var(--blue-soft);
+}
+.forgot-link {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.login-actions .forgot-link {
+  flex-basis: 100%;
+  margin-top: 4px;
+  text-align: center;
+  font-size: 14px;
+}
+.forgot-link:hover {
+  color: var(--blue-hover);
+}
+.forgot-dialog {
+  box-sizing: border-box;
+  width: min(420px, calc(100% - 32px));
+  max-height: 90vh;
+  margin: auto;
+  padding: 28px 28px 24px;
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--navy);
+  border-radius: 0 0 12px 12px;
+  background: var(--white);
+  color: var(--text);
+  font-family: var(--font);
+  text-align: left;
+  box-shadow: 0 16px 40px rgb(11 31 58 / 0.18);
+}
+.forgot-dialog::backdrop {
+  background: rgb(11 31 58 / 0.55);
+}
+
+.forgot-dialog h2 {
+  margin: 0 0 20px;
+  color: var(--navy);
+  font-size: 22px;
+}
+
+.forgot-dialog form {
+  display: grid;
+  gap: 6px;
+}
+
+.forgot-dialog label {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.forgot-dialog input {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+  font: inherit;
+}
+
+.forgot-dialog input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-soft);
+}
+.forgot-dialog small {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.forgot-dialog [role="alert"] {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--red-soft);
+  color: var(--red-dark);
+  font-size: 14px;
+}
+.forgot-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+.forgot-actions button {
+  margin: 0;
+  padding: 10px 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+  cursor: pointer;
+}
+.forgot-actions button:hover {
+  background: var(--bg);
+}
+
+.forgot-actions button[type="submit"] {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.forgot-actions button[type="submit"]:hover {
+  background: var(--blue-hover);
+}

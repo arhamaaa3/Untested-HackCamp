@@ -1,0 +1,544 @@
+
+/* ========================================
+   VALIDATION PAGE
+   ======================================== */
+
+.validation-page,
+.validation-page * {
+  box-sizing: border-box;
+}
+
+.validation-page {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+
+  background: var(--bg, #f5f8fc);
+  color: var(--navy, #0b1f3a);
+  font-family: var(--font, Arial, sans-serif);
+}
+
+
+/* ========================================
+   SIDEBAR
+   ======================================== */
+
+.validation-page .validation-sidebar {
+  position: sticky;
+  top: 0;
+
+  height: 100vh;
+  padding: 24px 14px;
+
+  background: var(--navy, #0b1f3a);
+  border: none;
+}
+
+.validation-page .validation-brand {
+  margin: 0 10px 20px;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.validation-sidebar nav {
+  display: grid;
+  gap: 6px;
+}
+
+.validation-page .validation-sidebar nav a {
+  display: block;
+  padding: 12px 10px;
+  border-radius: 7px;
+
+  color: #b8c7dc;
+  text-decoration: none;
+}
+
+.validation-page .validation-sidebar nav a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.validation-page .validation-sidebar nav a[aria-current="page"] {
+  background: #ffffff;
+  color: #0b1f3a;
+  font-weight: 600;
+}
+
+
+/* ========================================
+   MAIN CONTENT
+   ======================================== */
+
+.validation-page .validation-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+
+  gap: 20px;
+  min-width: 0;
+  padding: 30px;
+}
+
+.validation-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.validation-page .validation-header h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 600;
+  color: #0b1f3a;
+}
+
+.validation-page .validation-logout {
+  padding: 10px 18px;
+
+  background: #ffffff;
+  color: #1d4ed8;
+
+  border: 1px solid #1d4ed8;
+  border-radius: 8px;
+
+  text-decoration: none;
+}
+
+.validation-page .validation-logout:hover {
+  background: #dbe7ff;
+}
+
+
+/* ========================================
+   WHITE PANELS
+   ======================================== */
+
+.validation-overview,
+.validation-summary-card,
+.validation-progress-panel,
+.validation-results-panel {
+  background: #ffffff;
+  border: 1px solid #e3eaf3;
+  border-radius: 12px;
+  padding: 22px;
+  min-width: 0;
+}
+
+.validation-page h2 {
+  margin: 0;
+  color: #0b1f3a;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+
+/* ========================================
+   PROPOSAL OVERVIEW
+   ======================================== */
+
+.validation-overview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.validation-overview-info {
+  min-width: 0;
+}
+
+.validation-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 10px;
+  margin-top: 10px;
+
+  font-size: 14px;
+  color: #6b7c93;
+}
+
+.validation-meta > span:not(.validation-status)
+  + span:not(.validation-status)::before {
+  content: "·";
+  margin-right: 10px;
+}
+
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
+.validation-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.validation-page .validation-primary-button,
+.validation-page .validation-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 18px;
+  border: 1px solid #1d4ed8;
+  border-radius: 8px;
+
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.validation-page .validation-primary-button {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.validation-page .validation-primary-button:hover:not(:disabled) {
+  background: #1e40af;
+}
+
+.validation-page .validation-secondary-button {
+  background: #ffffff;
+  color: #1d4ed8;
+}
+
+.validation-page .validation-secondary-button:hover {
+  background: #eff6ff;
+}
+
+.validation-primary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.validation-page button:focus-visible,
+.validation-page a:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 3px;
+}
+
+
+/* ========================================
+   SUMMARY CARDS
+   ======================================== */
+
+.validation-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.validation-summary-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+
+  gap: 8px;
+  min-height: 105px;
+}
+
+.validation-summary-card p {
+  margin: 0;
+
+  color: #6b7c93;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.validation-summary-card strong {
+  font-size: 26px;
+  color: #0b1f3a;
+}
+
+
+/* ========================================
+   PROGRESS PANEL
+   ======================================== */
+
+.validation-progress-panel {
+  display: grid;
+  gap: 18px;
+}
+
+.validation-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.validation-progress-heading span {
+  color: #1d4ed8;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.validation-progress-track {
+  width: 100%;
+  height: 12px;
+
+  background: #dbe7ff;
+  border-radius: 20px;
+
+  overflow: hidden;
+}
+
+.validation-progress-fill {
+  height: 100%;
+  background: #1d4ed8;
+  border-radius: 20px;
+
+  transition: width 0.5s ease;
+}
+
+.validation-progress-panel p {
+  margin: 0;
+  color: #6b7c93;
+  font-size: 14px;
+}
+
+
+/* ========================================
+   VALIDATION CHECKS
+   ======================================== */
+
+.validation-results-panel {
+  display: grid;
+  gap: 18px;
+}
+
+.validation-results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.validation-result-card {
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 12px;
+  min-width: 0;
+  padding: 22px;
+
+  background: #ffffff;
+  border: 1px solid #e3eaf3;
+  border-radius: 10px;
+
+  --check-colour: #94a3b8;
+}
+
+.validation-result-card::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 4px;
+  background: var(--check-colour);
+}
+
+
+/* Passed */
+.validation-result-card[data-status="Passed"] {
+  --check-colour: #16a34a;
+  background: #fafffb;
+}
+
+
+/* Failed */
+.validation-result-card[data-status="Failed"] {
+  --check-colour: #dc2626;
+  background: #fffafa;
+}
+
+
+/* Requires review */
+.validation-result-card[data-status="Requires review"] {
+  --check-colour: #ca8a04;
+  background: #fffdf6;
+}
+
+
+/* Running */
+.validation-result-card[data-status="Running"] {
+  --check-colour: #1d4ed8;
+  background: #f8faff;
+}
+
+.validation-result-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.validation-result-heading h3 {
+  margin: 0;
+  color: #0b1f3a;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.validation-result-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: var(--check-colour);
+
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.validation-result-card p {
+  margin: 0;
+
+  color: #6b7c93;
+  font-size: 13px;
+  line-height: 1.6;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   STATUS LABELS
+   ======================================== */
+
+.validation-status {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 5px 11px;
+  border-radius: 999px;
+
+  background: #eef2f7;
+  color: #64748b;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.validation-status[data-status="Passed"],
+.validation-status[data-status="Approved"],
+.validation-status[data-status="Accepted"] {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.validation-status[data-status="Failed"],
+.validation-status[data-status="Rejected"] {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.validation-status[data-status="Requires review"],
+.validation-status[data-status="Pending review"] {
+  background: #fef3c7;
+  color: #a16207;
+}
+
+.validation-status[data-status="Running"] {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+
+/* ========================================
+   ERROR MESSAGE
+   ======================================== */
+
+.validation-error {
+  margin: 0;
+  padding: 14px;
+
+  background: #fee2e2;
+  color: #b91c1c;
+
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 1050px) {
+
+  .validation-overview {
+    align-items: flex-start;
+  }
+
+  .validation-results-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  .validation-page {
+    grid-template-columns: 1fr;
+  }
+
+  .validation-page .validation-sidebar {
+    position: static;
+    height: auto;
+  }
+
+  .validation-sidebar nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .validation-page .validation-main {
+    padding: 16px;
+  }
+
+  .validation-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .validation-results-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .validation-page .validation-header h1 {
+    font-size: 26px;
+  }
+
+  .validation-actions {
+    width: 100%;
+  }
+
+}

@@ -1,0 +1,15 @@
+# Intentionally behind current releases so dependency scanners produce findings.
+
+fastapi==0.109.2
+uvicorn==0.23.2
+sqlalchemy==2.0.23
+pydantic==2.5.3
+python-multipart==0.0.6
+email-validator==2.1.0.post1
+certifi==2022.12.7
+idna==3.4
+pytest==7.4.3
+httpx==0.25.2
+google-genai
+openai
+python-dotenv

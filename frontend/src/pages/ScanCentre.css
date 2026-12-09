@@ -1,0 +1,433 @@
+.sc-page,
+.sc-page * {
+  box-sizing: border-box;
+}
+
+/* use the same sidebar width and spacing as the history page */
+.sc-page {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  background: white;
+  color: #222;
+  font: 16px/1.4 Arial, sans-serif;
+  text-align: left;
+}
+
+.sc-sidebar {
+  padding: 22px 12px;
+  border-right: 1px solid #ccc;
+}
+
+.sc-brand {
+  margin: 0 0 18px;
+  padding: 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.sc-sidebar nav {
+  display: grid;
+  gap: 4px;
+}
+
+.sc-sidebar nav a {
+  display: block;
+  padding: 10px;
+  border-radius: 4px;
+  color: #333;
+  text-decoration: none;
+}
+
+.sc-sidebar nav a:hover,
+.sc-sidebar nav a:focus-visible {
+  background: #f5f5f5;
+}
+
+.sc-sidebar nav a[aria-current="page"] {
+  background: #eee;
+  color: #222;
+  font-weight: 700;
+}
+
+/* line up the header and scan panels */
+.sc-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 16px;
+  min-width: 0;
+  padding: 24px;
+}
+
+.sc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sc-header h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.sc-logout,
+.sc-start {
+  display: inline-block;
+  padding: 7px 18px;
+  border: 1px solid #393939;
+  border-radius: 4px;
+  background: #393939;
+  color: white;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sc-logout {
+  flex-shrink: 0;
+}
+
+.sc-logout:hover,
+.sc-logout:focus-visible,
+.sc-start:hover:enabled {
+  background: #252525;
+  color: white;
+}
+
+.sc-start:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* show new scan and current scan side by side */
+.sc-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sc-panel {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #bbb;
+  border-radius: 5px;
+}
+
+.sc-panel h2 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.sc-panel p {
+  margin: 12px 0;
+}
+
+.sc-field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.sc-field select {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 9px;
+  border: 1px solid #999;
+  border-radius: 3px;
+  background: white;
+  color: #222;
+  font: inherit;
+}
+
+/* keep the progress bar and percentage on the same row */
+.sc-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sc-progress progress {
+  flex: 1;
+  min-width: 0;
+  accent-color: #526b85;
+}
+
+.sc-progress span {
+  min-width: 4ch;
+  text-align: right;
+}
+
+.sc-panel a {
+  color: #174782;
+}
+
+/* allow the history table to scroll on narrow screens */
+.sc-table-wrap {
+  overflow-x: auto;
+}
+
+.sc-table-wrap table {
+  width: 100%;
+  min-width: 500px;
+  border-collapse: collapse;
+}
+
+.sc-table-wrap th,
+.sc-table-wrap td {
+  padding: 10px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.sc-table-wrap td {
+  border-top: 1px solid #ddd;
+}
+
+/* stack the navigation and scan panels on smaller screens */
+@media (max-width: 700px) {
+  .sc-page {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .sc-sidebar {
+    padding: 16px;
+    border-right: 0;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .sc-brand {
+    margin-bottom: 10px;
+  }
+
+  .sc-sidebar nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sc-main {
+    padding: 16px;
+  }
+
+  .sc-header h1 {
+    font-size: 24px;
+  }
+
+  .sc-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- panels ---------- */
+.sc-panel {
+  padding: 22px 24px;
+}
+
+.sc-panel h2 {
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+
+/* repository name as a grey chip */
+.sc-panel p strong {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+/* scan type dropdown */
+.sc-field {
+  color: var(--text-muted);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sc-field select {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 16px;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--text);
+}
+
+.sc-field select:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-soft);
+}
+
+/* full-width Start scan button */
+.sc-start {
+  width: 100%;
+  padding: 12px;
+  font-weight: 600;
+}
+
+.sc-start:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+/* ---------- current scan ---------- */
+.sc-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-muted);
+}
+
+/* status pill, used in the panel and the table */
+.sc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--bg);
+  color: var(--text-muted);
+}
+
+.sc-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.sc-status[data-status="Running"] {
+  background: var(--blue-soft);
+  color: var(--blue-hover);
+}
+
+.sc-status[data-status="Running"]::before {
+  animation: sc-blink 1s ease-in-out infinite;
+}
+
+.sc-status[data-status="Completed"] {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.sc-status[data-status="Failed"] {
+  background: var(--red-soft);
+  color: var(--red-dark);
+}
+
+@keyframes sc-blink {
+  50% { opacity: 0.2; }
+}
+
+/* progress bar: big percentage above, thick bar below */
+.sc-progress {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.sc-progress span {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--navy);
+  text-align: left;
+}
+
+.sc-progress progress {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 14px;
+  border: none;
+  border-radius: 7px;
+  background: var(--blue-soft);
+  overflow: hidden;
+}
+
+.sc-progress progress::-webkit-progress-bar {
+  background: var(--blue-soft);
+  border-radius: 7px;
+}
+
+.sc-progress progress::-webkit-progress-value {
+  background: var(--blue);
+  border-radius: 7px;
+  transition: width 0.4s ease;
+}
+
+.sc-progress progress::-moz-progress-bar {
+  background: var(--blue);
+  border-radius: 7px;
+}
+
+/* View demo results link */
+.sc-panel a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sc-panel a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- scan history table ---------- */
+.sc-table-wrap table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.sc-table-wrap th {
+  padding: 12px 16px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sc-table-wrap th:first-child { border-radius: 8px 0 0 8px; }
+.sc-table-wrap th:last-child  { border-radius: 0 8px 8px 0; }
+
+.sc-table-wrap td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sc-table-wrap tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sc-table-wrap tbody tr:hover {
+  background: #f8faff;
+}
+
+/* scan ID in monospace */
+.sc-table-wrap td:first-child {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--blue);
+}
+
+/* issues found: bold number */
+.sc-table-wrap td:last-child {
+  font-weight: 700;
+  color: var(--navy);
+}

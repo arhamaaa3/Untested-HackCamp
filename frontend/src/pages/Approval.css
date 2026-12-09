@@ -1,0 +1,624 @@
+/* include padding and borders in the width of each box */
+.approval-page,
+.approval-page * {
+  box-sizing: border-box;
+}
+
+/* use the same full height sidebar as workbench and validation */
+.approval-page {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: stretch;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  background: #fff;
+  color: #222;
+  font: 16px/1.45 Arial, sans-serif;
+  text-align: left;
+}
+
+.approval-sidebar {
+  min-width: 0;
+  padding: 24px 14px;
+  border-right: 1px solid #ccc;
+}
+
+.approval-brand {
+  margin: 0 10px 20px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+/* give each link its own row and highlight the current page */
+.approval-sidebar nav {
+  display: grid;
+  gap: 6px;
+}
+
+.approval-sidebar nav a {
+  display: block;
+  padding: 10px;
+  border-radius: 4px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.approval-sidebar nav a:hover {
+  background: #f5f5f5;
+}
+
+.approval-sidebar nav a[aria-current="page"] {
+  background: #eee;
+  font-weight: 700;
+}
+
+/* line up the header and all the panels */
+.approval-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 16px;
+  min-width: 0;
+  padding: 24px;
+}
+
+.approval-header,
+.approval-account {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.approval-header {
+  justify-content: space-between;
+}
+
+.approval-header h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.approval-account span {
+  color: #444;
+}
+
+.approval-logout,
+.approval-actions button {
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 4px;
+  background: #383838;
+  color: #fff;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.approval-logout:hover,
+.approval-actions button:hover:enabled {
+  background: #222;
+}
+
+.approval-actions button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.approval-panel {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #bbb;
+  border-radius: 5px;
+  background: #fff;
+}
+
+.approval-panel h2 {
+  margin: 0 0 14px;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.approval-panel h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+/* let the table scroll sideways on smaller screens */
+.approval-table-wrap {
+  overflow-x: auto;
+}
+
+.approval-table-wrap table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+}
+
+.approval-table-wrap th,
+.approval-table-wrap td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+  vertical-align: top;
+}
+
+.approval-table-wrap td:last-child {
+  white-space: nowrap;
+}
+
+.approval-select {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #245780;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.approval-select[aria-pressed="true"] {
+  font-weight: 700;
+}
+
+/* put the first three details on one row */
+.approval-details {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 14px;
+  margin: 0;
+}
+
+.approval-details dt {
+  font-weight: 700;
+}
+
+.approval-details dd {
+  margin: 3px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.approval-wide {
+  grid-column: 1 / -1;
+}
+
+/* show the original and proposed code side by side */
+.approval-code {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.approval-code pre {
+  margin: 0;
+  padding: 12px;
+  border-radius: 4px;
+  background: #f5f5f5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.approval-evidence summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.approval-evidence p {
+  margin: 10px 0 0;
+}
+
+/* put the comment box beside the buttons when there is enough space */
+.approval-review,
+.approval-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.approval-review label {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.approval-review textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+
+/* keep the final decision and its status together in a full width box */
+.approval-decision {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-height: 80px;
+}
+
+.approval-decision h2 {
+  margin: 0;
+}
+
+.approval-decision span {
+  margin-left: auto;
+  text-align: right;
+}
+
+.approval-page :is(a, button, textarea, summary):focus-visible {
+  outline: 2px solid #245780;
+  outline-offset: 2px;
+}
+
+/* move the sidebar above the content on smaller screens */
+@media (max-width: 700px) {
+  .approval-page {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .approval-sidebar {
+    padding: 16px;
+    border-right: 0;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .approval-brand {
+    margin: 0 10px 12px;
+  }
+
+  .approval-sidebar nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .approval-main {
+    padding: 16px;
+  }
+
+  .approval-header h1 {
+    font-size: 26px;
+  }
+
+  .approval-code,
+  .approval-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- header: user and role ---------- */
+.approval-account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.approval-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.approval-account .approval-user {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.approval-account .approval-role {
+  margin-right: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--red-soft);
+  color: var(--red-dark);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- panels ---------- */
+.approval-panel {
+  padding: 22px 24px;
+}
+
+.approval-panel h2 {
+  color: var(--navy);
+}
+
+/* ---------- pending requests table ---------- */
+.approval-table-wrap table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.approval-table-wrap th {
+  padding: 12px 16px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.approval-table-wrap th:first-child { border-radius: 8px 0 0 8px; }
+.approval-table-wrap th:last-child  { border-radius: 0 8px 8px 0; }
+
+.approval-table-wrap td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.approval-table-wrap tbody tr:hover {
+  background: #f8faff;
+}
+
+/* highlight the row you have selected */
+.approval-table-wrap tbody tr:has(.approval-select[aria-pressed="true"]) {
+  background: var(--blue-soft);
+  box-shadow: inset 4px 0 0 var(--blue);
+}
+
+.approval-select {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.approval-select:hover {
+  text-decoration: underline;
+}
+
+.approval-select[aria-pressed="true"] {
+  color: var(--navy);
+}
+
+.approval-table-wrap td a {
+  font-family: var(--mono);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+/* severity pills */
+.approval-sev {
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--bg);
+  color: var(--text-muted);
+}
+
+.approval-sev[data-severity="Critical"] { background: var(--red); color: var(--white); }
+.approval-sev[data-severity="High"]     { background: var(--red-soft); color: var(--red-dark); }
+.approval-sev[data-severity="Medium"]   { background: var(--blue-soft); color: var(--blue-hover); }
+
+/* ---------- submitted recommendation: small boxes ---------- */
+.approval-details {
+  gap: 12px;
+}
+
+.approval-details > div {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.approval-details dt {
+  margin-bottom: 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.approval-details dd {
+  margin: 0;
+  color: var(--navy);
+}
+
+.approval-details dd a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.approval-details code {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--navy);
+  color: #c9d6ea;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+/* AI recommendation box in light blue */
+.approval-details > .approval-wide:nth-of-type(4) {
+  background: #f8faff;
+  border-color: var(--blue-soft);
+  border-left: 4px solid var(--blue);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+/* ---------- code: red = old, green = new ---------- */
+.approval-code h3 {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.approval-code > div:first-child h3 {
+  background: var(--red-soft);
+  color: var(--red-dark);
+}
+
+.approval-code > div:last-child h3 {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.approval-code pre {
+  padding: 16px;
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.approval-code > div:first-child pre {
+  background: #fff7f8;
+  border: 1px solid #fbd0d5;
+}
+
+.approval-code > div:last-child pre {
+  background: #f3fdf6;
+  border: 1px solid #bbf7d0;
+}
+
+/* ---------- validation evidence (click to open) ---------- */
+.approval-evidence summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--navy);
+  font-size: 18px;
+  font-weight: 600;
+  list-style: none;
+}
+
+.approval-evidence summary::-webkit-details-marker {
+  display: none;
+}
+
+.approval-evidence summary::after {
+  content: "▾";
+  color: var(--blue);
+  transition: transform 0.2s;
+}
+
+.approval-evidence[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.approval-evidence p {
+  margin: 14px 0 0;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #f3fdf6;
+  border: 1px solid #bbf7d0;
+  color: #14532d;
+}
+
+/* ---------- review box ---------- */
+.approval-review label {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.approval-review textarea {
+  margin-top: 6px;
+  padding: 12px;
+  font: inherit;
+  font-size: 15px;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--text);
+}
+
+.approval-review textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-soft);
+}
+
+/* Approve = green, Reject = red, Request changes = outlined */
+.approval-page .approval-actions button {
+  padding: 11px 20px;
+  font-weight: 600;
+}
+
+.approval-page .approval-actions button[data-action="Approved"] {
+  background: #16a34a;
+  border-color: #16a34a;
+}
+
+.approval-page .approval-actions button[data-action="Approved"]:hover:enabled {
+  background: #15803d;
+}
+
+.approval-page .approval-actions button[data-action="Rejected"] {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.approval-page .approval-actions button[data-action="Rejected"]:hover:enabled {
+  background: var(--red-dark);
+}
+
+.approval-page .approval-actions button[data-action="Changes requested"] {
+  background: var(--white);
+  border: 1px solid #d97706;
+  color: #b45309;
+}
+
+.approval-page .approval-actions button[data-action="Changes requested"]:hover:enabled {
+  background: #fef3c7;
+}
+
+.approval-page .approval-actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- final decision ---------- */
+.approval-decision {
+  align-items: center;
+  min-height: 0;
+  border-left: none;
+}
+
+.approval-result {
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  background: var(--bg);
+  color: var(--text-muted);
+}
+
+.approval-result[data-decision="Approved"] {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.approval-result[data-decision="Rejected"] {
+  background: var(--red-soft);
+  color: var(--red-dark);
+}
+
+.approval-result[data-decision="Changes requested"] {
+  background: #fef3c7;
+  color: #a16207;
+}

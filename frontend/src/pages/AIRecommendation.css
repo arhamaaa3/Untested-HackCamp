@@ -1,0 +1,475 @@
+.ai-page,
+.ai-page * {
+  box-sizing: border-box;
+}
+
+/* use the same sidebar width and spacing as the other dashboard pages */
+.ai-page {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  background: white;
+  color: #222;
+  font: 16px/1.4 Arial, sans-serif;
+  text-align: left;
+}
+
+.ai-sidebar {
+  padding: 22px 12px;
+  border-right: 1px solid #ccc;
+}
+
+.ai-brand {
+  margin: 0 0 18px;
+  padding: 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.ai-sidebar nav {
+  display: grid;
+  gap: 4px;
+}
+
+.ai-sidebar nav a {
+  display: block;
+  padding: 10px;
+  border-radius: 4px;
+  color: #333;
+  text-decoration: none;
+}
+
+.ai-sidebar nav a:hover,
+.ai-sidebar nav a:focus-visible {
+  background: #f5f5f5;
+}
+
+.ai-sidebar nav a[aria-current="page"] {
+  background: #eee;
+  color: #222;
+  font-weight: 700;
+}
+
+/* line up the heading, recommendation cards and code comparison */
+.ai-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 16px;
+  min-width: 0;
+  padding: 24px;
+}
+
+.ai-header,
+.ai-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ai-header h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.ai-box {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #bbb;
+  border-radius: 5px;
+  background: white;
+}
+
+.ai-box h2,
+.ai-box h3 {
+  margin: 0;
+  line-height: 1.3;
+}
+
+.ai-box h2 {
+  font-size: 18px;
+}
+
+.ai-box h3 {
+  font-size: 15px;
+}
+
+.ai-box p {
+  margin: 8px 0 0;
+}
+
+/* show the two options side by side */
+.ai-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ai-option {
+  display: flex;
+  flex-direction: column;
+}
+
+.ai-picked {
+  border-color: #555;
+}
+
+.ai-chip {
+  padding: 2px 9px;
+  border: 1px solid #999;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ai-details {
+  margin: 0 0 16px;
+}
+
+.ai-details dt {
+  margin-top: 14px;
+  color: #444;
+  font-weight: 600;
+}
+
+.ai-details dd {
+  margin: 3px 0 0;
+}
+
+.ai-details progress {
+  width: min(60%, 180px);
+  accent-color: #526b85;
+}
+
+.ai-warn {
+  color: #805000;
+}
+
+/* keep each card's actions together at the bottom */
+.ai-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.ai-btn {
+  display: inline-block;
+  padding: 7px 14px;
+  border: 1px solid #999;
+  border-radius: 4px;
+  background: white;
+  color: #222;
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ai-btn:hover,
+.ai-btn:focus-visible,
+.ai-btn[aria-pressed="true"] {
+  background: #eee;
+}
+
+.ai-dark {
+  border-color: #393939;
+  background: #393939;
+  color: white;
+}
+
+.ai-dark:hover,
+.ai-dark:focus-visible {
+  background: #252525;
+  color: white;
+}
+
+.ai-header .ai-btn {
+  flex-shrink: 0;
+  padding-inline: 18px;
+}
+
+.ai-btn:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+/* let long code lines scroll inside their own panel */
+.ai-comparison {
+  margin-top: 14px;
+}
+
+.ai-code-panel {
+  min-width: 0;
+}
+
+.ai-code-panel pre {
+  margin: 6px 0 0;
+  padding: 12px;
+  overflow-x: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: #f7f7f7;
+  font: 14px/1.6 monospace;
+}
+
+.ai-line-added {
+  background: #e4f4e8;
+  color: #205b31;
+}
+
+.ai-line-removed {
+  background: #fbe9e8;
+  color: #843834;
+}
+
+.ai-note {
+  margin: 0;
+  color: #555;
+}
+
+/* move the navigation above the content on smaller screens */
+@media (max-width: 700px) {
+  .ai-page {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .ai-sidebar {
+    padding: 16px;
+    border-right: 0;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .ai-brand {
+    margin-bottom: 10px;
+  }
+
+  .ai-sidebar nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ai-main {
+    padding: 16px;
+  }
+
+  .ai-header h1 {
+    font-size: 24px;
+  }
+
+  .ai-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ai-row {
+    flex-wrap: wrap;
+  }
+}
+/* ---------- fix: Log out should be outlined, not solid ---------- */
+.ai-page .ai-header .ai-btn.ai-dark {
+  background: var(--white);
+  border: 1px solid var(--blue);
+  color: var(--blue);
+}
+
+.ai-page .ai-header .ai-btn.ai-dark:hover {
+  background: var(--blue-soft);
+}
+
+/* ---------- choose a vulnerability ---------- */
+.ai-chooser {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+}
+
+.ai-chooser label {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ai-chooser select {
+  flex: 1;
+  max-width: 520px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+  font: inherit;
+  color: var(--navy);
+}
+
+.ai-chooser select:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-soft);
+}
+
+/* ---------- selected vulnerability card ---------- */
+.ai-target {
+  position: relative;
+  overflow: hidden;
+  padding: 24px;
+  align-items: center;
+}
+
+/* red strip down the left side, straight edges */
+.ai-target::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 5px;
+  background: var(--red);
+}
+
+.ai-target-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ai-target h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+}
+
+.ai-target h2 a {
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.ai-target h2 a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+
+.ai-target-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ai-target-tags > * {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.ai-tag-id {
+  background: var(--blue-soft);
+  color: var(--blue-hover);
+  font-family: var(--mono);
+}
+
+.ai-tag {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--navy);
+}
+
+.ai-tag-file {
+  background: var(--navy);
+  color: #c9d6ea;
+  font-family: var(--mono);
+}
+
+.ai-tag-sev {
+  font-weight: 700;
+}
+
+.ai-tag-sev[data-severity="Critical"] { background: var(--red); color: var(--white); }
+.ai-tag-sev[data-severity="High"]     { background: var(--red-soft); color: var(--red-dark); }
+.ai-tag-sev[data-severity="Medium"]   { background: var(--blue-soft); color: var(--blue-hover); }
+.ai-tag-sev[data-severity="Low"]      { background: var(--bg); color: var(--text-muted); }
+
+/* Generate button: bigger, with a soft glow */
+.ai-target .ai-btn.ai-dark {
+  flex-shrink: 0;
+  padding: 14px 22px;
+  border-radius: 10px;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgb(29 78 216 / 0.3);
+}
+
+.ai-target .ai-btn.ai-dark:disabled {
+  opacity: 0.75;
+  cursor: progress;
+}
+
+/* ---------- loading / info messages ---------- */
+.ai-note {
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  background: var(--blue-soft);
+  color: var(--blue-hover);
+}
+
+/* ---------- recommendation option cards (after Generate) ---------- */
+.ai-option {
+  padding: 20px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.ai-option:hover {
+  border-color: var(--blue);
+  box-shadow: 0 6px 16px rgb(11 31 58 / 0.08);
+}
+
+.ai-picked,
+.ai-picked:hover {
+  border: 2px solid var(--blue);
+  background: #f8faff;
+  box-shadow: 0 6px 16px rgb(29 78 216 / 0.15);
+}
+
+.ai-details dt {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.ai-details dd {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+/* ---------- code comparison ---------- */
+.ai-code-panel pre {
+  padding: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ai-line-added {
+  display: block;
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.ai-line-removed {
+  display: block;
+  background: var(--red-soft);
+  color: var(--red-dark);
+  text-decoration: line-through;
+  text-decoration-color: rgb(179 18 42 / 0.4);
+}
+
+/* small screens */
+@media (max-width: 700px) {
+  .ai-chooser {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

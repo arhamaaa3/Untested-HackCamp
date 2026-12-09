@@ -1,0 +1,54 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+*.db
+*.sqlite3
+.idea/
+.vscode/
+.vs/
+*.egg-info/
+dist/
+build/
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+uploads/*
+!uploads/.gitkeep
+.env
+*.log
+.DS_Store
+Thumbs.db
+.snyk
+codeql/
+dependency-check-report/
+
+
+# Python virtual environments
+.venv/
+.venv-1/
+.venv-team/
+.venv*/
+
+# Installed dependencies
+node_modules/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local editor settings
+.vscode/
+.vs/
+
+# Environment variables
+.env
+!.env.example
+
+# Database backups
+scan_centre_backup.db

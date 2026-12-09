@@ -1,0 +1,369 @@
+.rh-page,
+.rh-page * {
+  box-sizing: border-box;
+}
+
+/* let the sidebar run the full height of the page */
+.rh-page {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  background: white;
+  color: #222;
+  font: 16px/1.4 Arial, sans-serif;
+  text-align: left;
+}
+
+/* a single divider between the sidebar and main content */
+.rh-sidebar {
+  padding: 22px 12px;
+  border-right: 1px solid #ccc;
+}
+
+.rh-brand {
+  margin: 0 0 18px;
+  padding: 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.rh-sidebar nav {
+  display: grid;
+  gap: 4px;
+}
+
+.rh-sidebar nav a {
+  display: block;
+  padding: 10px;
+  border-radius: 4px;
+  color: #333;
+  text-decoration: none;
+}
+
+.rh-sidebar nav a:hover,
+.rh-sidebar nav a:focus-visible {
+  background: #f5f5f5;
+}
+
+/* NavLink marks History as the active page */
+.rh-sidebar nav a[aria-current="page"] {
+  background: #eee;
+  color: #222;
+  font-weight: 700;
+}
+
+/* keep the heading, filters and table on the same left and right edges */
+.rh-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 16px;
+  min-width: 0;
+  padding: 24px;
+}
+
+.rh-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.rh-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.rh-logout {
+  flex-shrink: 0;
+  padding: 7px 18px;
+  border-radius: 4px;
+  background: #393939;
+  color: white;
+  text-decoration: none;
+}
+
+.rh-logout:hover,
+.rh-logout:focus-visible {
+  background: #252525;
+  color: white;
+}
+
+/* give the search box more space than the two dropdowns */
+.rh-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #bbb;
+  border-radius: 5px;
+}
+
+.rh-filters label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: #444;
+  font-size: 14px;
+}
+
+.rh-filters input,
+.rh-filters select {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 6px 9px;
+  border: 1px solid #999;
+  border-radius: 3px;
+  background: white;
+  color: #222;
+  font: inherit;
+}
+
+/* keep the table inside its panel when the screen gets narrow */
+.rh-results {
+  min-width: 0;
+  min-height: 325px;
+  padding: 6px 16px 16px;
+  overflow-x: auto;
+  border: 1px solid #bbb;
+  border-radius: 5px;
+}
+
+.rh-results table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.rh-results th,
+.rh-results td {
+  padding: 12px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.rh-results th {
+  font-weight: 700;
+}
+
+.rh-results td {
+  border-top: 1px solid #ddd;
+}
+
+.rh-results td:first-child {
+  white-space: nowrap;
+}
+
+.rh-results td.rh-empty {
+  padding: 24px 8px;
+  color: #555;
+  text-align: center;
+  white-space: normal;
+}
+
+/* move the navigation above the content on smaller screens */
+@media (max-width: 700px) {
+  .rh-page {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .rh-sidebar {
+    padding: 16px;
+    border-right: 0;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .rh-brand {
+    margin-bottom: 10px;
+  }
+
+  .rh-sidebar nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rh-main {
+    padding: 16px;
+  }
+
+  .rh-header h1 {
+    font-size: 24px;
+  }
+
+  .rh-filters {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+/* ---------- filters panel ---------- */
+.rh-filters {
+  padding: 20px 24px;
+}
+
+.rh-filters label {
+  color: var(--text-muted);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.rh-filters input,
+.rh-filters select {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+  font: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.rh-filters input:focus,
+.rh-filters select:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-soft);
+}
+
+/* ---------- table ---------- */
+.rh-results {
+  padding: 8px;
+}
+
+.rh-results table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.rh-results th {
+  padding: 14px 16px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+}
+
+.rh-results th:first-child { border-radius: 8px 0 0 8px; }
+.rh-results th:last-child  { border-radius: 0 8px 8px 0; }
+
+.rh-results td {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.rh-results tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.rh-results tbody tr:hover {
+  background: #f8faff;
+}
+
+/* review ID in monospace */
+.rh-results td:first-child {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* links: no underline until hover */
+.rh-results td a {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.rh-results td a:hover {
+  text-decoration: underline;
+}
+
+/* vulnerability ID column in monospace */
+.rh-results td:nth-child(2) a {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* feedback text slightly softer */
+.rh-results td:nth-child(5) {
+  color: #3b4b61;
+  line-height: 1.5;
+}
+
+/* dates in muted text */
+.rh-results td:last-child {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ---------- decision pills ---------- */
+.rh-decision {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rh-decision::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.rh-decision[data-decision="Approved"] {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.rh-decision[data-decision="Changes requested"] {
+  background: #fef3c7;
+  color: #a16207;
+}
+
+.rh-decision[data-decision="Rejected"] {
+  background: var(--red-soft);
+  color: var(--red-dark);
+}
+
+/* ---------- reviewer with initial ---------- */
+.rh-reviewer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.rh-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--blue-soft);
+  color: var(--blue-hover);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* empty state */
+.rh-results td.rh-empty {
+  padding: 40px 16px;
+  color: var(--text-muted);
+}
